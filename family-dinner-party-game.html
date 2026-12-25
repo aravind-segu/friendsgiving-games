@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Family Dinner Party Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3efff; --bg2:#e7f6f3; --card:#ffffff; --card2:#faf8ff;
+    --ink:#241a45; --muted:#655d85; --line:#ddd3f5;
+    --plum:#4b2e83; --coral:#e8503a; --teal:#0b8580; --gold:#b97e04;
+    --coral-bg:#ffe9e4; --teal-bg:#dcf3f0; --gold-bg:#fdf0cd;
+    --good:#177245; --good-bg:#dcf2e4;
+    --shadow:0 18px 44px rgba(60,35,120,.14);
+    --radius:22px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#17102e; --bg2:#10262b; --card:#251a47; --card2:#2c2054;
+      --ink:#f6f1ff; --muted:#c3b8e6; --line:#46356f;
+      --plum:#c9aef5; --coral:#ff8a76; --teal:#4fd8cf; --gold:#ffc94d;
+      --coral-bg:#4a2430; --teal-bg:#173f42; --gold-bg:#4a3a14;
+      --good:#7fe3ae; --good-bg:#1d4030;
+      --shadow:0 18px 44px rgba(0,0,0,.42);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(900px 520px at 110% -10%, var(--bg2), transparent 60%),
+      radial-gradient(820px 520px at -15% 0%, var(--gold-bg), transparent 55%),
+      var(--bg);
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1020px;margin:0 auto;padding:22px 18px 56px}
+  h1,h2,h3,.display{font-family:"Bricolage Grotesque","Public Sans",sans-serif}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  [hidden]{display:none !important}
+
+  /* ---------- Setup ---------- */
+  .hero{text-align:center;padding:26px 6px 8px}
+  .hero .confetti-row{display:flex;justify-content:center;gap:7px;margin-bottom:16px}
+  .hero .confetti-row span{width:11px;height:11px;border-radius:3px;transform:rotate(18deg)}
+  .hero h1{font-size:clamp(2.1rem,6.5vw,3.6rem);line-height:1.04;margin:0 0 12px;font-weight:800;letter-spacing:-.01em}
+  .hero h1 .hl{color:var(--coral)}
+  .hero p{color:var(--muted);font-size:clamp(1rem,2.6vw,1.18rem);max-width:620px;margin:0 auto;line-height:1.55}
+  .meta-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0 4px}
+  .meta-pills span{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.9rem}
+  .panel{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(18px,4vw,30px);margin-top:22px}
+  .panel h2{margin:0 0 4px;font-size:1.45rem}
+  .panel .sub{color:var(--muted);margin:0 0 18px;line-height:1.5}
+  .team-inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .team-input{border:2px solid var(--line);border-radius:16px;padding:14px;background:var(--card2)}
+  .team-input label{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:9px}
+  .dot{width:14px;height:14px;border-radius:50%;flex:none}
+  .dot.c0{background:var(--coral)} .dot.c1{background:var(--teal)} .dot.c2{background:var(--gold)}
+  .team-input input{width:100%;font:inherit;font-weight:700;font-size:1.05rem;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:48px}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+  .how article{border:1.5px solid var(--line);border-radius:16px;padding:16px;background:var(--card2)}
+  .how .icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:10px}
+  .how .icon svg{width:22px;height:22px}
+  .how h3{margin:0 0 6px;font-size:1.05rem}
+  .how p{margin:0;color:var(--muted);line-height:1.5;font-size:.95rem}
+  .big-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    background:var(--plum);color:#fff;border:none;border-radius:16px;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.2rem;
+    padding:16px 34px;min-height:60px;box-shadow:0 10px 24px rgba(75,46,131,.35);
+    transition:transform .15s ease, filter .15s ease;
+  }
+  @media (prefers-color-scheme: dark){ .big-btn{background:#7b4fd0} }
+  .big-btn:hover{filter:brightness(1.08)} .big-btn:active{transform:scale(.98)}
+  .start-row{text-align:center;margin-top:26px}
+  .start-note{color:var(--muted);font-size:.92rem;margin-top:12px}
+  details.answer-key{margin-top:26px;border:1.5px dashed var(--line);border-radius:16px;padding:6px 18px;background:var(--card)}
+  details.answer-key summary{cursor:pointer;font-weight:800;padding:12px 0;min-height:44px;display:flex;align-items:center}
+  details.answer-key ol{margin:4px 0 16px;padding-left:22px;line-height:1.75;color:var(--muted)}
+  details.answer-key b{color:var(--ink)}
+
+  /* ---------- Scoreboard ---------- */
+  .game-top{
+    position:sticky;top:10px;z-index:30;display:grid;
+    grid-template-columns:minmax(0,1fr) 222px;gap:10px;align-items:stretch;
+  }
+  .scoreboard{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;height:100%;
+    background:color-mix(in srgb, var(--card) 90%, transparent);backdrop-filter:blur(10px);
+    border:1.5px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--shadow);
+  }
+  .score-card{border-radius:13px;padding:9px 12px;text-align:center;position:relative;overflow:hidden}
+  .score-card.s0{background:var(--coral-bg)} .score-card.s1{background:var(--teal-bg)} .score-card.s2{background:var(--gold-bg)}
+  .score-card .tname{font-weight:800;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .score-card .tscore{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.9rem;line-height:1.1}
+  .score-card .adj{display:flex;justify-content:center;gap:6px;margin-top:2px}
+  .score-card .adj button{
+    width:38px;height:36px;min-height:36px;border-radius:9px;border:1.5px solid var(--line);
+    background:var(--card);color:var(--ink);font-weight:800;font-size:1rem;line-height:1;
+  }
+  .score-card.leading::after{content:"LEADING";position:absolute;top:7px;right:-24px;transform:rotate(38deg);
+    background:var(--ink);color:var(--card);font-size:.55rem;font-weight:800;letter-spacing:.08em;padding:2px 26px}
+
+  /* ---------- Question ---------- */
+  .q-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:24px 2px 12px}
+  .q-count{font-weight:800;color:var(--muted)}
+  .cat-chip{font-weight:800;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:6px 13px;background:var(--card);border:1.5px solid var(--line)}
+  .points-chip{font-weight:800;font-size:.82rem;border-radius:999px;padding:6px 13px;background:var(--gold-bg);color:var(--gold);border:1.5px solid var(--gold)}
+  .progress{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 2px 18px}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--gold),var(--teal));border-radius:99px;transition:width .45s ease}
+  .q-card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(20px,4.5vw,38px)}
+  .q-prompt{font-size:clamp(1.55rem,4.6vw,2.35rem);line-height:1.18;margin:0 0 8px;font-weight:800}
+  .q-prompt:focus{outline:none}
+  .q-instruction{color:var(--muted);font-size:1.02rem;line-height:1.55;margin:0 0 20px}
+  .visual{display:flex;justify-content:center;padding:10px 0 22px}
+  .visual svg{max-width:min(440px,88vw);height:auto}
+  .visual .wide{width:min(560px,92vw)}
+  /* 5-second picture rounds: show, hide, then enter guesses */
+  .visual-stage{display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 0 18px}
+  .visual-frame{position:relative;display:grid;place-items:center;width:min(560px,92vw)}
+  .visual-frame svg{max-width:min(440px,88vw);height:auto}
+  .visual-cover{width:100%;min-height:272px;border:3px dashed var(--line);border-radius:18px;background:var(--card2);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:26px 22px}
+  .visual-cover svg{width:54px;height:54px;color:var(--muted)}
+  .visual-cover .cover-title{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.7rem;line-height:1.15}
+  .visual-cover .cover-sub{color:var(--muted);font-weight:600;line-height:1.5;max-width:420px}
+  .pic-count{position:absolute;top:2px;right:2px;min-width:48px;height:48px;border-radius:999px;
+    background:#4b2e83;color:#fff;display:grid;place-items:center;padding:0 13px;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.35rem;font-variant-numeric:tabular-nums;
+    box-shadow:0 8px 20px rgba(60,35,120,.35)}
+  .pic-track{width:min(420px,80vw);height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+  .pic-track i{display:block;height:100%;width:100%;border-radius:99px;background:var(--coral);transition:width 1s linear}
+  .pic-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#076b67;color:#fff;
+    border:none;border-radius:14px;padding:13px 26px;min-height:54px;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.1rem;
+    box-shadow:0 8px 20px rgba(7,107,103,.32);transition:transform .15s ease,filter .15s ease}
+  .pic-btn:hover{filter:brightness(1.1)} .pic-btn:active{transform:scale(.98)}
+  .pic-btn svg{width:23px;height:23px;flex:none}
+  .guesses-locked{opacity:.55}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .display-word{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+    font-size:clamp(2.5rem,9vw,4.4rem);letter-spacing:.13em;line-height:1.1;text-align:center;
+    color:var(--plum);background:var(--card2);border:3px dashed var(--line);
+    border-radius:18px;padding:26px 34px 22px}
+  .big-q{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:6.5rem;line-height:1;color:var(--plum);
+    width:170px;height:170px;border:4px dashed var(--line);border-radius:50%;display:grid;place-items:center;background:var(--card2)}
+  .tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px 0 18px}
+  .tile{
+    width:clamp(42px,11vw,62px);height:clamp(54px,14vw,76px);border-radius:13px;display:grid;place-items:center;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.5rem,5vw,2.1rem);
+    background:var(--card2);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);
+  }
+  .tile.blank{background:var(--gold-bg);border-color:var(--gold);color:var(--gold);box-shadow:0 4px 0 var(--gold)}
+  .clue{max-width:640px;margin:0 auto;text-align:center;font-size:clamp(1.08rem,3vw,1.3rem);line-height:1.55;font-weight:600}
+  .clue .clue-label{display:block;font-size:.8rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .quote{max-width:680px;margin:6px auto 4px;text-align:center;font-family:"Bricolage Grotesque",sans-serif;
+    font-weight:700;font-size:clamp(1.7rem,5.4vw,2.7rem);line-height:1.25}
+  .quote::before{content:"“";color:var(--coral)} .quote::after{content:"”";color:var(--coral)}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 4px}
+  .option{display:flex;gap:13px;align-items:center;border:2px solid var(--line);border-radius:15px;padding:15px 16px;background:var(--card2);font-weight:700;font-size:1.05rem;line-height:1.35}
+  .option .letter{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--plum);color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:800}
+  @media (prefers-color-scheme: dark){ .option .letter{background:#7b4fd0} }
+  .option.correct{border-color:var(--good);background:var(--good-bg)}
+  .option.correct .letter{background:var(--good);color:#fff}
+  .option.dim{opacity:.45}
+
+  .guesses{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
+  .guess{border:2px solid var(--line);border-radius:15px;padding:12px;background:var(--card2)}
+  .guess.g0{border-top:6px solid var(--coral)} .guess.g1{border-top:6px solid var(--teal)} .guess.g2{border-top:6px solid var(--gold)}
+  .guess label{display:block;font-weight:800;font-size:.9rem;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .guess .field{display:flex;align-items:center;gap:6px}
+  .guess input{width:100%;min-width:0;font:inherit;font-weight:800;font-size:1.25rem;color:var(--ink);background:var(--card);
+    border:1.5px solid var(--line);border-radius:10px;padding:10px;min-height:52px;text-align:center}
+  .guess .unit{font-weight:800;color:var(--muted)}
+  .guess .diff{margin-top:8px;font-size:.9rem;font-weight:700;color:var(--muted);min-height:1.2em;text-align:center}
+  .guess.winner{border-color:var(--good);background:var(--good-bg)}
+  .guess.winner .diff{color:var(--good)}
+
+  .hint-row{text-align:center;margin-top:18px}
+  .ghost-btn{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 20px;font-weight:800;min-height:44px}
+  .ghost-btn:hover{border-color:var(--plum)}
+  .hint-text{margin-top:12px;color:var(--muted);font-weight:600}
+
+  .reveal{margin-top:24px;border-top:2px dashed var(--line);padding-top:22px;animation:pop .35s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .answer-line{text-align:center}
+  .answer-line .a-label{font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .answer-line .a-value{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(2rem,6vw,3rem);line-height:1.15;color:var(--good)}
+  .fact{max-width:640px;margin:10px auto 0;text-align:center;color:var(--muted);line-height:1.6;font-size:1.02rem}
+  .award{margin-top:22px}
+  .award p{text-align:center;font-weight:800;margin:0 0 12px}
+  .award-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .award-btn{border:2.5px solid var(--line);background:var(--card2);color:var(--ink);border-radius:15px;
+    padding:13px 10px;font-weight:800;font-size:1rem;min-height:58px;line-height:1.3;transition:all .15s ease}
+  .award-btn small{display:block;font-weight:700;color:var(--muted);font-size:.82rem}
+  .award-btn[aria-pressed="true"]{border-color:var(--good);background:var(--good-bg)}
+  .award-btn[aria-pressed="true"] small{color:var(--good)}
+
+  .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:24px}
+  .controls .left,.controls .right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .nav-btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:13px;padding:11px 20px;font-weight:800;min-height:52px}
+  .nav-btn:disabled{opacity:.4;cursor:default}
+  .primary-btn{background:var(--coral);color:#fff;border:none;border-radius:13px;padding:13px 28px;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.12rem;min-height:56px;
+    box-shadow:0 8px 20px rgba(232,80,58,.35);transition:transform .15s ease,filter .15s ease}
+  .primary-btn:hover{filter:brightness(1.07)} .primary-btn:active{transform:scale(.98)}
+  .timer{display:flex;flex-direction:column;justify-content:center;gap:7px;
+    background:#4b2e83;color:#fff;border-radius:18px;padding:12px 14px;
+    box-shadow:0 14px 34px rgba(60,35,120,.35)}
+  .timer .t-label{text-align:center;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+  .timer .t-display{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:2.7rem;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+  .timer-track{height:9px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
+  .timer-track i{display:block;height:100%;width:100%;border-radius:99px;background:#ffc94d;transition:width 1s linear}
+  .timer .t-btns{display:flex;gap:8px}
+  .timer button{flex:1;border-radius:10px;background:rgba(255,255,255,.16);color:#fff;font-weight:800;padding:9px 10px;min-height:44px;border:1.5px solid rgba(255,255,255,.45)}
+  .timer button:last-child{flex:none;width:50px;font-size:1.15rem}
+  .timer.urgent .t-display{color:#ffb3a3;animation:timer-pulse .5s ease-in-out infinite alternate}
+  .timer.urgent .timer-track i{background:#ff8a76}
+  @keyframes timer-pulse{from{transform:scale(1)}to{transform:scale(1.07)}}
+
+  /* ---------- Final ---------- */
+  .final{text-align:center;padding-top:18px}
+  .final .trophy{width:84px;height:84px;margin:0 auto 8px;color:var(--gold)}
+  .final h2{font-size:clamp(2rem,6vw,3.1rem);margin:6px 0 8px;font-weight:800}
+  .final .winner-line{color:var(--muted);font-size:1.12rem;margin:0 auto 8px;max-width:560px;line-height:1.55}
+  .podium{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:end;max-width:760px;margin:30px auto 6px}
+  .pod{border-radius:18px 18px 0 0;padding:20px 10px 16px;border:2px solid var(--line);border-bottom:none;background:var(--card)}
+  .pod .rank{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1rem;color:var(--muted)}
+  .pod .pname{font-weight:800;font-size:clamp(1rem,3.4vw,1.3rem);margin:5px 0 2px;overflow-wrap:anywhere}
+  .pod .pscore{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:2.3rem;line-height:1.1}
+  .pod.p0{background:var(--coral-bg)} .pod.p1{background:var(--teal-bg)} .pod.p2{background:var(--gold-bg)}
+  .final-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+  .confetti-piece{position:fixed;top:-16px;width:10px;height:15px;border-radius:2px;z-index:60;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(108vh) rotate(720deg);opacity:.85}}
+
+  @media (max-width:680px){
+    .team-inputs,.how{grid-template-columns:1fr}
+    .options{grid-template-columns:1fr}
+    .guesses,.award-btns{grid-template-columns:1fr}
+    .guess .field{max-width:220px}
+    .controls{flex-direction:column;align-items:stretch}
+    .controls .left,.controls .right{justify-content:center}
+    .primary-btn{width:100%}
+    .score-card{padding:9px 5px}
+    .score-card .tname{font-size:.74rem}
+    .score-card .tscore{font-size:1.55rem}
+    .score-card.leading::after{display:none}
+    .tiles{gap:5px}
+    .tile{width:34px;height:48px;font-size:1.3rem;border-radius:10px}
+    .podium{gap:8px}
+    .game-top{grid-template-columns:1fr;gap:8px;top:6px}
+    .scoreboard{padding:8px}
+    .score-card .adj button{height:32px;min-height:32px}
+    .timer{flex-direction:row;align-items:center;gap:10px;padding:8px 10px;border-radius:14px}
+    .timer .t-label{display:none}
+    .timer .t-display{font-size:1.8rem;min-width:72px}
+    .timer-track{flex:1}
+    .timer .t-btns{flex:none}
+    .timer button{padding:8px 12px}
+    .timer button:last-child{width:46px}
+    .display-word{padding:18px 16px 14px}
+    .visual-cover{min-height:212px;padding:20px 18px}
+    .pic-btn{font-size:1rem;padding:12px 18px;max-width:100%}
+  }
+  /* ---------- TV / presentation mode ---------- */
+  .tv-panel h2{display:flex;align-items:center;gap:11px}
+  .tv-panel h2 svg{width:30px;height:30px;color:var(--teal);flex:none}
+  .tv-steps{list-style:none;counter-reset:tvstep;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0;margin:18px 0 6px}
+  .tv-steps li{counter-increment:tvstep;position:relative;border:1.5px solid var(--line);border-radius:16px;
+    padding:16px 16px 16px 60px;background:var(--card2);color:var(--muted);line-height:1.5;font-size:.97rem}
+  .tv-steps li::before{content:counter(tvstep);position:absolute;left:15px;top:15px;width:31px;height:31px;
+    border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1rem}
+  @media (prefers-color-scheme: dark){ .tv-steps li::before{background:#7b4fd0} }
+  .tv-steps b{display:block;color:var(--ink);margin-bottom:3px;font-size:1.02rem}
+  .tv-note{color:var(--muted);line-height:1.6;margin:14px 0 0}
+  .tv-note b{color:var(--ink)}
+  .tv-btn-main{margin-top:18px}
+  .rotate-hint{position:fixed;left:14px;right:14px;z-index:70;
+    bottom:calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:#241a45;color:#fff;border:1.5px solid #7b4fd0;border-radius:16px;padding:14px 16px;
+    display:flex;gap:13px;align-items:center;box-shadow:0 18px 44px rgba(20,10,50,.45);
+    font-weight:600;line-height:1.45;font-size:.98rem}
+  .rotate-hint svg{width:30px;height:30px;flex:none;color:#ffc94d;animation:rotate-nudge 1.6s ease-in-out infinite}
+  @keyframes rotate-nudge{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
+
+  /* TV mode = dark stage, whatever the system theme, and no answer key on the big screen */
+  body.tv-mode{
+    color-scheme:dark;
+    --bg:#17102e; --bg2:#10262b; --card:#251a47; --card2:#2c2054;
+    --ink:#f6f1ff; --muted:#c3b8e6; --line:#46356f;
+    --plum:#c9aef5; --coral:#ff8a76; --teal:#4fd8cf; --gold:#ffc94d;
+    --coral-bg:#4a2430; --teal-bg:#173f42; --gold-bg:#4a3a14;
+    --good:#7fe3ae; --good-bg:#1d4030;
+    --shadow:0 18px 44px rgba(0,0,0,.42);
+  }
+  body.tv-mode .big-btn{background:#7b4fd0}
+  body.tv-mode .option .letter{background:#7b4fd0}
+  body.tv-mode .tv-steps li::before{background:#7b4fd0}
+  body.tv-mode .timer{background:#120b2a;border:1.5px solid var(--line)}
+  body.tv-mode details.answer-key{display:none}
+
+  /* Presentation layout: on whenever the screen is landscape and wide enough
+     (phone turned sideways for AirPlay, a laptop, or the TV's own browser). */
+  body.present .wrap{max-width:1720px;padding:14px 22px 18px}
+  body.present #setup-screen{display:grid;grid-template-columns:1.02fr .98fr;gap:18px;align-items:start}
+  body.present .hero{text-align:left;padding:14px 4px 0}
+  body.present .hero .confetti-row{justify-content:flex-start}
+  body.present .hero h1{font-size:clamp(2.4rem,4.6vw,4.2rem)}
+  body.present .hero p{margin:0;font-size:clamp(1.02rem,1.5vw,1.25rem)}
+  body.present .meta-pills{justify-content:flex-start}
+  body.present .panel{margin-top:0}
+  body.present .how-panel,
+  body.present .tv-panel,
+  body.present details.answer-key{grid-column:1/-1}
+  body.present .how p{font-size:.93rem}
+
+  body.present #game-screen{display:flex;flex-direction:column;height:calc(100vh - 32px);height:calc(100dvh - 32px)}
+  body.present .game-top{position:static;grid-template-columns:minmax(0,1fr) 432px;gap:12px}
+  body.present .scoreboard{padding:8px}
+  body.present .score-card{display:flex;align-items:center;justify-content:center;gap:13px;padding:7px 12px}
+  body.present .score-card .tname{font-size:1.06rem}
+  body.present .score-card .tscore{font-size:2.15rem}
+  body.present .score-card .adj{margin-top:0}
+  body.present .score-card .adj button{width:36px;height:36px;min-height:36px}
+  body.present .score-card.leading::after{display:none}
+  body.present .timer{flex-direction:row;align-items:center;gap:12px;padding:9px 13px}
+  body.present .timer .t-label{display:none}
+  body.present .timer .t-display{font-size:2.25rem;min-width:92px}
+  body.present .timer-track{flex:1}
+  body.present .timer .t-btns{flex:none}
+  body.present .timer button{padding:8px 13px}
+  body.present .timer button:last-child{width:46px}
+  body.present .q-head{justify-content:center;margin:13px 2px 9px;font-size:1.02rem}
+  body.present .progress{height:7px;margin-bottom:12px}
+  body.present .q-card{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:center;
+    justify-content:safe center;
+    padding:clamp(16px,3vh,32px) clamp(24px,4vw,52px)}
+  /* Never squash a child to fit: if a round is taller than the card
+     (picture + hide button + guesses on a short landscape screen),
+     safe centring lets it scroll from the top instead of clipping
+     the question prompt. */
+  body.present .q-card>*{flex-shrink:0}
+  body.present .q-prompt{text-align:center;font-size:clamp(1.8rem,3.7vw,3.3rem);margin-bottom:6px}
+  body.present .q-instruction{text-align:center;margin:0 auto 14px;max-width:1120px}
+  body.present .visual{padding:4px 0 14px}
+  body.present .visual svg{max-width:min(680px,84vw);max-height:36vh;width:auto;height:auto}
+  body.present .visual-stage{gap:9px;padding:2px 0 12px}
+  body.present .visual-frame{width:min(680px,84vw)}
+  body.present .visual-frame svg{max-width:min(680px,84vw);max-height:29vh;width:auto;height:auto}
+  body.present .visual-cover{min-height:29vh;padding:18px 24px}
+  body.present .visual-cover svg{width:46px;height:46px}
+  body.present .visual-cover .cover-title{font-size:clamp(1.5rem,3vw,2.2rem)}
+  body.present .visual-cover .cover-sub{font-size:1.05rem}
+  body.present .pic-btn{min-height:50px;font-size:1.15rem;padding:11px 28px}
+  body.present .big-q{width:min(23vh,170px);height:min(23vh,170px);font-size:clamp(3.4rem,11vh,6.5rem)}
+  body.present .display-word{font-size:clamp(2.8rem,7vw,5rem);padding:22px 44px 18px}
+  body.present .tile{width:clamp(50px,6.4vw,74px);height:clamp(64px,8.4vw,94px);font-size:clamp(1.9rem,4vw,2.6rem)}
+  body.present .clue{max-width:860px;font-size:clamp(1.15rem,2vw,1.45rem)}
+  body.present .quote{max-width:980px;font-size:clamp(2rem,4.6vw,3.7rem)}
+  body.present .options{width:100%;max-width:1020px;margin:4px auto}
+  body.present .option{font-size:clamp(1.12rem,1.9vw,1.5rem);padding:17px 19px}
+  body.present .guesses{width:100%;max-width:1020px;margin:2px auto 0}
+  body.present .guess input{min-height:54px;font-size:1.4rem}
+  body.present .guess .diff{display:none}
+  body.present .controls{margin-top:14px}
+  body.present .primary-btn{font-size:1.28rem;min-height:56px;padding:13px 34px}
+  body.present .nav-btn{min-height:50px}
+
+  /* Revealed: question on the left, answer on the right — both on the TV at once */
+  body.present #game-screen.is-revealed .q-card{display:grid;align-content:center;align-content:safe center;
+    grid-template-columns:1.04fr .96fr;grid-template-areas:"prompt prompt" "body reveal";
+    column-gap:clamp(24px,3.5vw,52px);row-gap:8px}
+  body.present #game-screen.is-revealed .q-prompt{grid-area:prompt;font-size:clamp(1.55rem,2.9vw,2.6rem)}
+  body.present #game-screen.is-revealed .q-instruction{display:none}
+  body.present #q-body{grid-area:body;min-width:0}
+  body.present #q-reveal{grid-area:reveal;min-width:0}
+  body.present #game-screen.is-revealed .visual{padding-bottom:8px}
+  body.present #game-screen.is-revealed .visual svg{max-height:27vh}
+  body.present #game-screen.is-revealed .visual-stage{padding-bottom:4px}
+  body.present #game-screen.is-revealed .visual-frame svg{max-height:27vh}
+  body.present #game-screen.is-revealed .big-q{width:min(17vh,120px);height:min(17vh,120px)}
+  body.present #game-screen.is-revealed .display-word{font-size:clamp(2.2rem,4.6vw,3.6rem);padding:16px 30px 13px}
+  body.present #game-screen.is-revealed .tile{width:clamp(40px,4.6vw,58px);height:clamp(52px,6vw,72px);font-size:clamp(1.5rem,3vw,2.1rem)}
+  body.present #game-screen.is-revealed .quote{font-size:clamp(1.6rem,3.4vw,2.7rem)}
+  body.present #game-screen.is-revealed .clue{font-size:clamp(1rem,1.6vw,1.25rem)}
+  body.present #game-screen.is-revealed .option{font-size:clamp(1rem,1.6vw,1.3rem);padding:12px 15px}
+  body.present #game-screen.is-revealed .guess{padding:9px}
+  body.present #game-screen.is-revealed .guess input{min-height:46px;font-size:1.2rem}
+  body.present #game-screen.is-revealed .guess .diff{display:block}
+  body.present .reveal{margin-top:0;border-top:none;border-left:2px dashed var(--line);
+    padding:4px 0 4px clamp(20px,3vw,40px)}
+  body.present .answer-line .a-value{font-size:clamp(2rem,3.8vw,3.2rem)}
+  body.present .fact{font-size:1.02rem}
+  body.present .award{margin-top:16px}
+  body.present .award-btn{min-height:54px}
+
+  body.present .final{padding-top:8px}
+  body.present .final .trophy{width:62px;height:62px}
+  body.present .podium{max-width:920px;margin-top:20px}
+  body.present .pod .pscore{font-size:2.7rem}
+  body.present .pod .pname{font-size:1.35rem}
+
+  /* Short landscape screens (a phone on its side, mirrored to the TV):
+     squeeze the vertical rhythm so the whole slide fits without scrolling. */
+  @media (orientation:landscape) and (max-height:540px){
+    body.present .wrap{padding:10px 16px 12px}
+    body.present #game-screen{height:calc(100vh - 22px);height:calc(100dvh - 22px)}
+    body.present .scoreboard{padding:6px}
+    body.present .score-card{padding:4px 10px;gap:9px}
+    body.present .score-card .tname{font-size:.95rem}
+    body.present .score-card .tscore{font-size:1.65rem}
+    body.present .game-top{grid-template-columns:minmax(0,1fr) 362px}
+    body.present .score-card .adj{display:none}
+    body.present .timer{padding:6px 11px}
+    body.present .timer .t-display{font-size:1.8rem;min-width:76px}
+    body.present .timer button{min-height:38px;padding:6px 11px}
+    body.present .q-head{margin:8px 2px 6px;font-size:.92rem}
+    body.present .cat-chip,body.present .points-chip{padding:4px 11px;font-size:.76rem}
+    body.present .progress{height:5px;margin-bottom:8px}
+    body.present .q-card{padding:10px clamp(18px,3.5vw,40px)}
+    body.present .q-prompt{font-size:clamp(1.4rem,6.2vh,2.1rem);margin-bottom:4px}
+    body.present .q-instruction{display:none}
+    body.present .visual{padding:2px 0 8px}
+    body.present .visual svg{max-height:30vh}
+    /* Picture rounds: put the show/hide button beside the picture
+       instead of under it, so prompt + picture + guesses all fit
+       the short landscape height without anything being cut off. */
+    body.present .visual-stage{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;padding:0 0 8px}
+    body.present .visual-frame{width:min(520px,60vw)}
+    body.present .visual-frame svg{max-height:24vh}
+    body.present .visual-cover{min-height:24vh;padding:8px 18px;gap:3px}
+    body.present .visual-cover svg{width:28px;height:28px}
+    body.present .visual-cover .cover-title{font-size:1.25rem}
+    body.present .visual-cover .cover-sub{display:none}
+    body.present .pic-count{min-width:40px;height:40px;font-size:1.1rem}
+    body.present .pic-track{order:3;flex-basis:min(420px,80vw)}
+    body.present .pic-btn{flex:none;max-width:34vw;min-height:44px;font-size:1rem;padding:8px 18px}
+    body.present .tile{width:clamp(42px,11vh,58px);height:clamp(54px,14vh,72px);font-size:1.7rem}
+    body.present .clue{font-size:1.05rem}
+    body.present .quote{font-size:clamp(1.55rem,7.5vh,2.3rem)}
+    body.present .display-word{font-size:clamp(2rem,9vh,3rem);padding:13px 30px 10px}
+    body.present .option{padding:11px 14px;font-size:1.08rem}
+    body.present .guess{padding:6px 10px}
+    body.present .guess label{margin-bottom:3px;font-size:.82rem}
+    body.present .guess input{min-height:40px;font-size:1.15rem;padding:6px}
+    body.present .hint-row{margin-top:10px}
+    body.present .controls{margin-top:9px}
+    body.present .primary-btn{min-height:48px;font-size:1.12rem;padding:10px 26px}
+    body.present .nav-btn{min-height:44px;padding:8px 16px}
+    body.present #game-screen.is-revealed .q-prompt{font-size:clamp(1.25rem,5.4vh,1.8rem)}
+    body.present #game-screen.is-revealed .visual svg{max-height:24vh}
+    body.present #game-screen.is-revealed .visual-frame{width:100%}
+    body.present #game-screen.is-revealed .visual-frame svg{max-height:21vh}
+    body.present .answer-line .a-value{font-size:clamp(1.7rem,7vh,2.4rem)}
+    body.present .fact{font-size:.92rem;line-height:1.45;margin-top:6px}
+    body.present .award{margin-top:10px}
+    body.present .award p{margin-bottom:8px;font-size:.92rem}
+    body.present .award-btn{min-height:46px;padding:8px 6px;font-size:.95rem}
+    body.present .hero h1{font-size:2rem}
+    body.present .final .trophy{width:44px;height:44px}
+    body.present .final h2{font-size:1.9rem;margin:2px 0 4px}
+    body.present .podium{margin-top:12px}
+  }
+  @media (max-width:680px){
+    .tv-steps{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ SETUP ============ -->
+  <section id="setup-screen">
+    <div class="hero">
+      <div class="confetti-row" aria-hidden="true">
+        <span style="background:var(--coral)"></span><span style="background:var(--gold)"></span>
+        <span style="background:var(--teal)"></span><span style="background:var(--plum)"></span>
+        <span style="background:var(--coral)"></span><span style="background:var(--teal)"></span>
+        <span style="background:var(--gold)"></span>
+      </div>
+      <h1>Tonight&rsquo;s <span class="hl">dinner party</span> game</h1>
+      <p>Twenty quick rounds for three teams &mdash; eyeball the shaded circle, name the movie line, place the country, and guess which country eats the most chocolate. Closest guess wins, everyone plays every round.</p>
+      <div class="meta-pills">
+        <span>20 questions</span><span>3 teams</span><span>About 25 minutes</span><span>All ages</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Name your teams</h2>
+      <p class="sub">Keep the suggested names or type your own &mdash; family names, table names, anything.</p>
+      <div class="team-inputs">
+        <div class="team-input">
+          <label for="team-name-0"><span class="dot c0"></span>Team 1</label>
+          <input id="team-name-0" type="text" value="Team Mango" maxlength="24" autocomplete="off">
+        </div>
+        <div class="team-input">
+          <label for="team-name-1"><span class="dot c1"></span>Team 2</label>
+          <input id="team-name-1" type="text" value="Team Maple" maxlength="24" autocomplete="off">
+        </div>
+        <div class="team-input">
+          <label for="team-name-2"><span class="dot c2"></span>Team 3</label>
+          <input id="team-name-2" type="text" value="Team Comet" maxlength="24" autocomplete="off">
+        </div>
+      </div>
+    </div>
+
+    <div class="panel how-panel">
+      <h2>How each round works</h2>
+      <p class="sub">One person hosts and runs this screen. Put it on the TV or pass the phone to the host &mdash; answers stay hidden until you tap Reveal.</p>
+      <div class="how">
+        <article>
+          <div class="icon" style="background:var(--coral-bg);color:var(--coral)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 4.5"/></svg>
+          </div>
+          <h3>Closest guess wins</h3>
+          <p>Shaded circles, angles and dot counts appear for just 5 seconds, then hide &mdash; the host enters each team&rsquo;s guess afterwards. Nearest to the truth takes the point; ties share it.</p>
+        </article>
+        <article>
+          <div class="icon" style="background:var(--teal-bg);color:var(--teal)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 14.5 9.5"/><path d="M13 4l7 7-8.5 1.5L10 4z" fill="currentColor" stroke="none" opacity=".35"/><path d="M4 20l1-4 3 3z"/></svg>
+          </div>
+          <h3>Shout it out</h3>
+          <p>Famous movie lines and geography shout-outs. First team to shout the right answer scores &mdash; the host taps their name to award the point.</p>
+        </article>
+        <article>
+          <div class="icon" style="background:var(--gold-bg);color:var(--gold)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10m0-5.5v-1a1.5 1.5 0 0 1 3 0V10m0-6a1.5 1.5 0 0 1 3 0v7m0-4a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7h-1.2a7 7 0 0 1-5.6-2.8L3 13.6a1.6 1.6 0 0 1 2.6-1.7L7 13.5"/></svg>
+          </div>
+          <h3>Everyone answers</h3>
+          <p>Multiple-choice rounds: on the host&rsquo;s count of three, every team shows A, B, C or D on their fingers. Every correct team scores.</p>
+        </article>
+      </div>
+      <div class="start-row">
+        <button class="big-btn" id="start-btn" type="button">Start the game
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="start-note">Tip: give teams 30 seconds a round &mdash; the timer stays at the top of the screen, next to the scores, so it&rsquo;s always visible on the TV. The final question is worth 2 points.</p>
+      </div>
+    </div>
+
+    <div class="panel tv-panel">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="12.5" rx="2"/><path d="M9 21h6M12 17.5V21"/></svg>Playing on the TV?</h2>
+      <p class="sub">AirPlay copies the shape of your phone screen &mdash; portrait phone, portrait picture with black bars on the TV. Turn the phone sideways and the game becomes a full-screen landscape slide.</p>
+      <ol class="tv-steps">
+        <li><b>Turn your phone sideways</b>Switch rotation lock off first, then rotate. The layout rearranges itself into landscape automatically.</li>
+        <li><b>Tap TV mode</b>Dark stage, bigger type, screen kept awake, and the host answer key hidden from the big screen.</li>
+        <li><b>Start AirPlay mirroring</b>Swipe down, tap Screen Mirroring, pick your TV. Turn on Do Not Disturb so notifications don&rsquo;t appear mid-game.</li>
+      </ol>
+      <button class="big-btn tv-btn-main tv-toggle" type="button" aria-pressed="false" data-on="TV mode is on — tap to exit" data-off="Turn on TV mode">Turn on TV mode</button>
+      <p class="tv-note"><b>Even better, if you can:</b> open this page in the TV&rsquo;s own browser, or on a laptop plugged into the TV. No mirroring at all, it fills the screen, and the <b>&larr; &rarr;</b> arrow keys work like a presentation clicker (T starts the timer). Mirroring from a sideways phone works just as well for most families.</p>
+    </div>
+
+    <details class="answer-key">
+      <summary>Host answer key (don&rsquo;t open in front of the teams)</summary>
+      <ol id="answer-key-list"></ol>
+    </details>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="game-screen" hidden>
+    <div class="game-top">
+      <div class="scoreboard" id="scoreboard" aria-label="Scoreboard"></div>
+      <div class="timer" id="timer-box" aria-label="Round timer">
+        <span class="t-label">Timer</span>
+        <span class="t-display" id="timer-display" aria-live="off">0:30</span>
+        <div class="timer-track" aria-hidden="true"><i id="timer-bar"></i></div>
+        <div class="t-btns">
+          <button id="timer-toggle" type="button">Start timer</button>
+          <button id="timer-reset" type="button" aria-label="Reset timer">&#8635;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-head">
+      <span class="q-count" id="q-count"></span>
+      <span class="cat-chip" id="q-cat"></span>
+      <span class="points-chip" id="q-points" hidden></span>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+
+    <div class="q-card">
+      <h2 class="q-prompt" id="q-prompt" tabindex="-1"></h2>
+      <p class="q-instruction" id="q-instruction"></p>
+      <div id="q-body"></div>
+      <div id="q-reveal"></div>
+    </div>
+
+    <div class="controls">
+      <div class="left">
+        <button class="nav-btn" id="back-btn" type="button">&larr; Back</button>
+        <button class="nav-btn" id="skip-btn" type="button">Skip</button>
+        <button class="nav-btn tv-toggle" type="button" aria-pressed="false" data-on="Exit TV mode" data-off="TV mode">TV mode</button>
+      </div>
+      <div class="right">
+        <button class="primary-btn" id="main-btn" type="button">Reveal answer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL ============ -->
+  <section id="final-screen" hidden>
+    <div class="final">
+      <svg class="trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 5h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/>
+        <path d="M12 14v3M8.5 20h7M10 17h4l.6 3H9.4z"/>
+      </svg>
+      <h2 id="final-title">Final scores</h2>
+      <p class="winner-line" id="winner-line"></p>
+      <div class="podium" id="podium"></div>
+      <div class="final-actions">
+        <button class="big-btn" id="again-btn" type="button">Play again</button>
+        <button class="nav-btn" id="edit-teams-btn" type="button">Change team names</button>
+        <button class="nav-btn tv-toggle" type="button" aria-pressed="false" data-on="Exit TV mode" data-off="TV mode">TV mode</button>
+      </div>
+    </div>
+    <details class="answer-key">
+      <summary>Review all 20 answers</summary>
+      <ol id="review-list"></ol>
+    </details>
+  </section>
+
+</div>
+
+<div class="rotate-hint" id="rotate-hint" hidden role="status">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+  <span>TV mode is on. Now <b>turn your phone sideways</b> (rotation lock off), then start AirPlay Screen Mirroring &mdash; landscape fills the whole TV.</span>
+</div>
+
+<script>
+"use strict";
+
+/* ================= Questions =================
+   type "closest": numeric guess per team, nearest wins (ties share)
+   type "award":   shout-out round, host taps who got it
+   type "choice":  multiple choice, every correct team scores   */
+var QUESTIONS = [
+  { cat:"Eyeball It", type:"closest", visual:{kind:"pie", value:18},
+    prompt:"What percentage of this circle is shaded?",
+    answer:18, unit:"%", answerText:"18%",
+    fact:"Just under one-fifth. If your team said anything from 14 to 22, your eyeballs are in good shape." },
+
+  { cat:"Fun Facts", type:"choice",
+    prompt:"Which country eats the most chocolate per person?",
+    options:["Belgium","Switzerland","Germany","United States"], correct:1,
+    answerText:"Switzerland",
+    fact:"The Swiss eat more than 8 kg of chocolate per person every year — roughly 80 standard bars each. Milk chocolate was invented in Switzerland, too." },
+
+  { cat:"Movie Lines", type:"award",
+    prompt:"Which movie is this famous line from?",
+    quote:"I am inevitable.",
+    hint:"2019 · a superhero finale that filled cinemas worldwide.",
+    answerText:"Avengers: Endgame (2019)",
+    fact:"Thanos says it right before the most famous snap in movie history — and Iron Man answers, “And I… am Iron Man.”" },
+
+  { cat:"Eyeball It", type:"closest", visual:{kind:"angle", value:137},
+    prompt:"How big is this angle, in degrees?",
+    answer:137, unit:"°", answerText:"137°",
+    fact:"A right angle is 90°, a straight line is 180° — this one sits a little past halfway between them." },
+
+  { cat:"Common Ground", type:"choice",
+    prompt:"Which country has the most natural lakes in the world?",
+    options:["Russia","Canada","Finland","United States"], correct:1,
+    answerText:"Canada",
+    fact:"Canada is estimated to have around 880,000 lakes — more than the rest of the world combined, by some counts." },
+
+  { cat:"Geography", type:"award", display:"BRAZIL",
+    prompt:"What is the main language spoken in this country?",
+    hint:"It is the only country in South America where this language is official — and it is not Spanish.",
+    answerText:"Portuguese",
+    fact:"Brazil is the largest Portuguese-speaking country in the world — more people speak Portuguese there than in Portugal itself." },
+
+  { cat:"Movie Lines", type:"award",
+    prompt:"Which movie is this famous line from?",
+    quote:"We don't talk about Bruno, no, no, no!",
+    hint:"2021 · an animated musical about a magical family.",
+    answerText:"Encanto (2021)",
+    fact:"The song became a surprise global hit in early 2022 — and yes, everyone ended up talking about Bruno." },
+
+  { cat:"Eyeball It", type:"closest", visual:{kind:"dots", value:87},
+    prompt:"How many dots are in this picture?",
+    answer:87, unit:"", answerText:"87 dots",
+    fact:"Counting them all would take a while — a good trick is to count one row and multiply." },
+
+  { cat:"Common Ground", type:"choice",
+    prompt:"Which is the only mammal that can truly fly?",
+    options:["Flying squirrel","Sugar glider","Bat","Colugo"], correct:2,
+    answerText:"Bat",
+    fact:"The others only glide. Bats power their own flight — and there are over 1,400 species of them." },
+
+  { cat:"Fun Facts", type:"choice",
+    prompt:"Which of these animals sleeps the longest each day?",
+    options:["Sloth","Koala","Giant panda","House cat"], correct:1,
+    answerText:"Koala",
+    fact:"Koalas can sleep 18 to 22 hours a day. Eucalyptus leaves give them so little energy that resting is basically their full-time job." },
+
+  { cat:"Geography", type:"choice",
+    prompt:"Suriname is a country on which continent?",
+    options:["Africa","Asia","South America","Europe"], correct:2,
+    hint:"It sits on the north-east coast of its continent, next to Guyana and French Guiana.",
+    answerText:"South America",
+    fact:"Suriname is the smallest independent country in South America — and the only one where Dutch is the official language." },
+
+  { cat:"Movie Lines", type:"award",
+    prompt:"Which movie is this famous line from?",
+    quote:"Wakanda forever!",
+    hint:"2018 · a Marvel king, a hidden kingdom, a record-breaking hit.",
+    answerText:"Black Panther (2018)",
+    fact:"The crossed-arms salute that goes with the line became a worldwide symbol after the film's release." },
+
+  { cat:"Common Ground", type:"choice",
+    prompt:"How many hearts does an octopus have?",
+    options:["One","Two","Three","Four"], correct:2,
+    answerText:"Three hearts",
+    fact:"Two hearts pump blood to the gills, and the third pumps it around the rest of the body." },
+
+  { cat:"Common Ground", type:"choice",
+    prompt:"Which planet has the shortest day — it spins the fastest?",
+    options:["Jupiter","Mercury","Venus","Neptune"], correct:0,
+    answerText:"Jupiter",
+    fact:"Jupiter is the largest planet, yet a full spin takes only about 10 hours. Venus is the slowest — its day lasts longer than its year." },
+
+  { cat:"Common Ground", type:"choice",
+    prompt:"What is the largest desert on Earth?",
+    options:["The Sahara","Antarctica","The Gobi","The Arabian Desert"], correct:1,
+    answerText:"Antarctica",
+    fact:"A desert is defined by low rainfall, not heat — Antarctica's polar desert is about 14 million km², well ahead of the Sahara." },
+
+  { cat:"Wild Estimate", type:"closest",
+    prompt:"How many bones are in an adult human body?",
+    answer:206, unit:"", answerText:"206 bones",
+    fact:"Babies start with around 300 bones, but many fuse together as they grow — adults settle at 206." },
+
+  { cat:"Movie Lines", type:"award",
+    prompt:"Which movie is this famous line from?",
+    quote:"Don't think. Just do.",
+    hint:"2022 · fighter jets, a beloved sequel, nearly 40 years later.",
+    answerText:"Top Gun: Maverick (2022)",
+    fact:"Maverick's advice to Rooster before the impossible mission run. The film earned over $1.4 billion worldwide." },
+
+  { cat:"Common Ground", type:"choice",
+    prompt:"Which country drinks the most coffee per person?",
+    options:["Italy","Brazil","Finland","United States"], correct:2,
+    answerText:"Finland",
+    fact:"Finland leads the world at around 12 kg of coffee per person each year — well ahead of coffee-famous Italy and Brazil." },
+
+  { cat:"Wild Estimate", type:"closest",
+    prompt:"Sunlight takes how many seconds to travel from the Sun to Earth?",
+    answer:500, unit:" sec", answerText:"About 500 seconds",
+    fact:"That's roughly 8 minutes 20 seconds — so the sunshine on your face left the Sun over eight minutes ago." },
+
+  { cat:"Eyeball It · Final", type:"closest", visual:{kind:"pie", value:42}, points:2,
+    prompt:"Final question: what percentage of this circle is shaded?",
+    answer:42, unit:"%", answerText:"42%",
+    fact:"Just over two-fifths. Closest team takes 2 points — enough to steal the win at the dinner table!" }
+];
+
+var INSTRUCTIONS = {
+  closest:"Each team locks in one guess — write it down or whisper it to the host. Closest to the truth wins the point; ties share it.",
+  visualClosest:"Teams ready? The host presses the button and the picture shows for 5 seconds only, then hides. Afterwards, the host enters each team's guess — closest wins.",
+  award:"First team to shout the correct answer wins the point. Host: tap Reveal, then tap the winning team.",
+  choice:"All teams answer at once: on the host's count of three, show A, B, C or D on your fingers. Every correct team scores."
+};
+
+/* ================= State ================= */
+var teams = [
+  { name:"Team Mango", score:0 },
+  { name:"Team Maple", score:0 },
+  { name:"Team Comet", score:0 }
+];
+var current = 0;
+function makeQState(){
+  return QUESTIONS.map(function(){
+    return { revealed:false, awarded:[false,false,false], guesses:["","",""], hint:false, picPhase:"ready" };
+  });
+}
+var qState = makeQState();
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function pointsOf(q){ return q.points || 1; }
+
+/* ================= Visuals ================= */
+function pieSVG(pct){
+  var cx=150, cy=150, r=132;
+  var a = (pct/100)*Math.PI*2 - Math.PI/2;
+  var x = cx + r*Math.cos(a), y = cy + r*Math.sin(a);
+  var large = pct > 50 ? 1 : 0;
+  return '<svg viewBox="0 0 300 300" role="img" aria-label="A circle with part of it shaded">'
+    + '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="var(--card2)" stroke="var(--ink)" stroke-width="3"/>'
+    + '<path d="M'+cx+' '+cy+' L'+cx+' '+(cy-r)+' A'+r+' '+r+' 0 '+large+' 1 '+x.toFixed(1)+' '+y.toFixed(1)+' Z" fill="var(--coral)"/>'
+    + '<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="var(--ink)"/></svg>';
+}
+function angleSVG(deg){
+  var vx=110, vy=240, len=250;
+  var rad = deg*Math.PI/180;
+  var x2 = vx + len*Math.cos(rad), y2 = vy - len*Math.sin(rad);
+  var arcR=72, ax = vx + arcR*Math.cos(rad), ay = vy - arcR*Math.sin(rad);
+  var large = deg > 180 ? 1 : 0;
+  return '<svg viewBox="0 0 420 300" role="img" aria-label="An angle drawn with two lines">'
+    + '<line x1="'+vx+'" y1="'+vy+'" x2="'+(vx+len)+'" y2="'+vy+'" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>'
+    + '<line x1="'+vx+'" y1="'+vy+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="var(--teal)" stroke-width="5" stroke-linecap="round"/>'
+    + '<path d="M'+(vx+arcR)+' '+vy+' A'+arcR+' '+arcR+' 0 '+large+' 0 '+ax.toFixed(1)+' '+ay.toFixed(1)+'" fill="none" stroke="var(--gold)" stroke-width="4"/>'
+    + '<text x="'+(vx+arcR+22)+'" y="'+(vy-14)+'" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="34" fill="var(--gold)">?</text>'
+    + '<circle cx="'+vx+'" cy="'+vy+'" r="6" fill="var(--ink)"/></svg>';
+}
+function dotsSVG(count){
+  /* deterministic scatter: 10 x 9 jittered grid, first `count` cells */
+  var seed = 1234567;
+  function rnd(){ seed = (seed*1103515245 + 12345) % 2147483648; return seed/2147483648; }
+  var cols=10, rows=9, W=460, H=340, cw=W/cols, ch=H/rows, out="", placed=0;
+  var colors=["var(--coral)","var(--teal)","var(--gold)","var(--plum)"];
+  for(var r=0;r<rows && placed<count;r++){
+    for(var c=0;c<cols && placed<count;c++){
+      var x = c*cw + cw/2 + (rnd()-0.5)*cw*0.55;
+      var y = r*ch + ch/2 + (rnd()-0.5)*ch*0.55;
+      var rad = 8 + rnd()*5;
+      out += '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+rad.toFixed(1)+'" fill="'+colors[placed%4]+'"/>';
+      placed++;
+    }
+  }
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="A scattered field of coloured dots">'+out+'</svg>';
+}
+function isPictureQuestion(q){
+  return q.type==="closest" && !!q.visual;
+}
+function pictureSVG(q){
+  var v=q.visual;
+  if(v.kind==="pie") return pieSVG(v.value);
+  if(v.kind==="angle") return angleSVG(v.value);
+  if(v.kind==="dots") return dotsSVG(v.value);
+  return "";
+}
+var EYE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>';
+var EYE_OFF_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c6 0 9.5 6 9.5 6a17.6 17.6 0 0 1-3.3 3.7M6.6 7.4A16.9 16.9 0 0 0 2.5 12S6 18 12 18c1.2 0 2.3-.2 3.3-.6"/><path d="M9.9 9.9a3.2 3.2 0 0 0 4.2 4.2"/></svg>';
+/* Picture rounds: covered until the host presses the button, shown for
+   5 seconds, then covered again while the host enters the guesses.
+   Revealing the answer brings the picture back for everyone to see. */
+function visualHTML(q, st){
+  if(!q.visual) return '<div class="visual"><div class="big-q" aria-hidden="true">?</div></div>';
+  if(st.revealed){
+    return '<div class="visual-stage"><div class="visual-frame">'+pictureSVG(q)+'</div></div>';
+  }
+  var html = '<div class="visual-stage">';
+  if(st.picPhase==="showing"){
+    html += '<div class="visual-frame">'+pictureSVG(q)
+      + '<span class="pic-count" id="pic-count" aria-hidden="true">5</span></div>'
+      + '<div class="pic-track" aria-hidden="true"><i id="pic-bar"></i></div>'
+      + '<p class="sr-only" aria-live="polite">Picture shown. It will hide in 5 seconds.</p>'
+      + '<button class="pic-btn" id="pic-btn" type="button">'+EYE_OFF_ICON+'Hide picture now</button>';
+  } else if(st.picPhase==="hidden"){
+    html += '<div class="visual-frame"><div class="visual-cover">'+EYE_OFF_ICON
+      + '<span class="cover-title">Picture hidden</span>'
+      + '<span class="cover-sub">No peeking — host, enter each team&rsquo;s guess below.</span></div></div>'
+      + '<p class="sr-only" aria-live="polite">Picture hidden. Enter each team&rsquo;s guess.</p>'
+      + '<button class="pic-btn" id="pic-btn" type="button">'+EYE_ICON+'Show picture again for 5 seconds</button>';
+  } else {
+    html += '<div class="visual-frame"><div class="visual-cover">'+EYE_ICON
+      + '<span class="cover-title">Ready, teams?</span>'
+      + '<span class="cover-sub">The picture will appear for 5 seconds only — look carefully, then it hides.</span></div></div>'
+      + '<button class="pic-btn" id="pic-btn" type="button">'+EYE_ICON+'Show picture for 5 seconds</button>';
+  }
+  return html + '</div>';
+}
+/* 5-second picture timer — separate from the 30-second round timer,
+   so showing/hiding the picture never resets the round clock.
+   Counted down in whole seconds, like the round timer. */
+var picTimerId=null, picLeft=5;
+function clearPicTimer(){
+  if(picTimerId){ clearInterval(picTimerId); picTimerId=null; }
+}
+/* Leaving a question mid-look counts as the look being over. */
+function settlePicture(){
+  clearPicTimer();
+  var st=qState[current];
+  if(st && st.picPhase==="showing") st.picPhase="hidden";
+}
+function showPicture(){
+  var st=qState[current];
+  clearPicTimer();
+  st.picPhase="showing";
+  renderQuestion(false, {keepTimer:true, focusPicBtn:true});
+  picLeft=5;
+  picTimerId=setInterval(function(){
+    picLeft--;
+    if(picLeft<=0){ hidePicture(); return; }
+    var count=$("pic-count"), bar=$("pic-bar");
+    if(count) count.textContent=picLeft;
+    if(bar) bar.style.width=(picLeft/5*100)+"%";
+  },1000);
+}
+function hidePicture(){
+  clearPicTimer();
+  qState[current].picPhase="hidden";
+  renderQuestion(false, {keepTimer:true, focusPicBtn:true});
+}
+function tilesHTML(word, hidden){
+  var pattern=[], out="";
+  for(var i=0;i<word.length;i++){
+    if(hidden.indexOf(i)>=0){ pattern.push("blank"); out+='<span class="tile blank" aria-hidden="true">_</span>'; }
+    else { pattern.push(word[i]); out+='<span class="tile" aria-hidden="true">'+word[i]+'</span>'; }
+  }
+  return '<div class="tiles" role="img" aria-label="Word pattern: '+pattern.join(", ")+'">'+out+'</div>';
+}
+
+/* ================= Scoreboard ================= */
+function renderScoreboard(){
+  var max = Math.max(teams[0].score, teams[1].score, teams[2].score);
+  var html="";
+  teams.forEach(function(t,i){
+    var leading = (max>0 && t.score===max) ? " leading" : "";
+    html += '<div class="score-card s'+i+leading+'">'
+      + '<div class="tname">'+esc(t.name)+'</div>'
+      + '<div class="tscore">'+t.score+'</div>'
+      + '<div class="adj">'
+      +   '<button type="button" data-adj="'+i+'" data-d="-1" aria-label="Take a point from '+esc(t.name)+'">−</button>'
+      +   '<button type="button" data-adj="'+i+'" data-d="1" aria-label="Give a point to '+esc(t.name)+'">+</button>'
+      + '</div></div>';
+  });
+  $("scoreboard").innerHTML = html;
+  Array.prototype.forEach.call($("scoreboard").querySelectorAll("[data-adj]"), function(btn){
+    btn.addEventListener("click", function(){
+      var i=+btn.getAttribute("data-adj"), d=+btn.getAttribute("data-d");
+      teams[i].score = Math.max(0, teams[i].score + d);
+      renderScoreboard();
+    });
+  });
+}
+
+/* ================= Question rendering ================= */
+function renderQuestion(focus, opts){
+  opts = opts || {};
+  var q = QUESTIONS[current], st = qState[current];
+  $("game-screen").classList.toggle("is-revealed", st.revealed);
+  if(!opts.keepTimer){ stopTimer(); resetTimerDisplay(); }
+  $("q-count").textContent = "Question " + (current+1) + " of " + QUESTIONS.length;
+  $("q-cat").textContent = q.cat;
+  var pts = pointsOf(q);
+  $("q-points").hidden = pts===1;
+  $("q-points").textContent = pts + " points";
+  $("progress-bar").style.width = ((current)/QUESTIONS.length*100) + "%";
+  $("q-prompt").textContent = q.prompt;
+  $("q-instruction").textContent = isPictureQuestion(q) ? INSTRUCTIONS.visualClosest : INSTRUCTIONS[q.type];
+
+  var body="";
+  if(q.type==="closest"){
+    body += visualHTML(q, st);
+    /* Guesses unlock only once the picture has hidden (or on reveal). */
+    var guessesLocked = isPictureQuestion(q) && !st.revealed && st.picPhase!=="hidden";
+    body += '<div class="guesses'+(guessesLocked?' guesses-locked':'')+'">';
+    teams.forEach(function(t,i){
+      body += '<div class="guess g'+i+'" id="guess-box-'+i+'">'
+        + '<label for="guess-'+i+'">'+esc(t.name)+'</label>'
+        + '<div class="field"><input id="guess-'+i+'" type="number" inputmode="decimal" step="any" min="0" '
+        +   'placeholder="?" value="'+esc(st.guesses[i])+'" '+((st.revealed||guessesLocked)?"disabled":"")+' aria-label="'+esc(t.name)+' guess">'
+        +   (q.unit ? '<span class="unit">'+esc(q.unit.trim())+'</span>' : '') + '</div>'
+        + '<div class="diff" id="diff-'+i+'"></div></div>';
+    });
+    body += '</div>';
+  } else if(q.word){
+    body += tilesHTML(q.word, q.hidden || []);
+    body += '<p class="clue"><span class="clue-label">The clue</span>'+esc(q.clue)+'</p>';
+  } else if(q.quote){
+    body += '<p class="quote">'+esc(q.quote)+'</p>';
+  } else if(q.display){
+    body += '<div class="visual"><div class="display-word">'+esc(q.display)+'</div></div>';
+  } else if(q.type==="choice"){
+    body += '<div class="options">';
+    q.options.forEach(function(opt,i){
+      var cls = "option";
+      if(st.revealed) cls += (i===q.correct ? " correct" : " dim");
+      body += '<div class="'+cls+'"><span class="letter">'+"ABCD"[i]+'</span><span>'+esc(opt)+'</span></div>';
+    });
+    body += '</div>';
+  }
+  if(q.hint && !st.revealed){
+    body += '<div class="hint-row">'
+      + (st.hint
+          ? '<p class="hint-text">Hint: '+esc(q.hint)+'</p>'
+          : '<button class="ghost-btn" id="hint-btn" type="button">Show a hint</button>')
+      + '</div>';
+  }
+  $("q-body").innerHTML = body;
+
+  var hintBtn = $("hint-btn");
+  if(hintBtn) hintBtn.addEventListener("click", function(){ st.hint=true; renderQuestion(false); });
+  var picBtn = $("pic-btn");
+  if(picBtn) picBtn.addEventListener("click", function(){
+    if(st.picPhase==="showing") hidePicture(); else showPicture();
+  });
+  teams.forEach(function(t,i){
+    var input = $("guess-"+i);
+    if(input) input.addEventListener("input", function(){ st.guesses[i]=input.value; });
+  });
+
+  renderReveal();
+  $("back-btn").disabled = current===0;
+  $("skip-btn").hidden = st.revealed;
+  $("main-btn").textContent = !st.revealed ? "Reveal answer"
+    : (current===QUESTIONS.length-1 ? "See final scores" : "Next question →");
+  renderScoreboard();
+  if(focus){ window.scrollTo(0,0); $("q-prompt").focus({preventScroll:true}); }
+  else if(opts.focusPicBtn && picBtn){ picBtn.focus({preventScroll:true}); }
+}
+
+function renderReveal(){
+  var q = QUESTIONS[current], st = qState[current];
+  var box = $("q-reveal");
+  if(!st.revealed){ box.innerHTML=""; return; }
+  var pts = pointsOf(q);
+  var html = '<div class="reveal" aria-live="polite">'
+    + '<div class="answer-line"><span class="a-label">The answer</span>'
+    + '<div class="a-value">'+esc(q.answerText)+'</div></div>'
+    + '<p class="fact">'+esc(q.fact)+'</p>'
+    + '<div class="award"><p>'+(q.type==="closest"
+        ? "Closest guess takes the point — tap to adjust if the host rules differently:"
+        : "Tap each team that got it right:")+'</p>'
+    + '<div class="award-btns">';
+  teams.forEach(function(t,i){
+    html += '<button type="button" class="award-btn" data-award="'+i+'" aria-pressed="'+st.awarded[i]+'">'
+      + esc(t.name)
+      + '<small>'+(st.awarded[i] ? "✓ +"+pts+(pts>1?" points":" point") : "tap to award "+pts+(pts>1?" points":" point"))+'</small>'
+      + '</button>';
+  });
+  html += '</div></div></div>';
+  box.innerHTML = html;
+  Array.prototype.forEach.call(box.querySelectorAll("[data-award]"), function(btn){
+    btn.addEventListener("click", function(){
+      var i=+btn.getAttribute("data-award");
+      setAward(i, !st.awarded[i]);
+      renderReveal(); renderScoreboard();
+    });
+  });
+  if(q.type==="closest") showDiffs();
+}
+
+function setAward(i,on){
+  var st=qState[current], pts=pointsOf(QUESTIONS[current]);
+  if(st.awarded[i]===on) return;
+  st.awarded[i]=on;
+  teams[i].score = Math.max(0, teams[i].score + (on?pts:-pts));
+}
+
+function showDiffs(){
+  var q=QUESTIONS[current], st=qState[current];
+  teams.forEach(function(t,i){
+    var diffEl=$("diff-"+i), boxEl=$("guess-box-"+i);
+    if(!diffEl) return;
+    var g=parseFloat(st.guesses[i]);
+    if(isNaN(g)){ diffEl.textContent="no guess entered"; }
+    else{
+      var d=Math.abs(g-q.answer);
+      var dText = (Math.round(d*10)/10).toString();
+      diffEl.textContent = d===0 ? "Spot on!" : dText + (q.unit||"") + " away";
+    }
+    if(boxEl) boxEl.classList.toggle("winner", !!st.awarded[i]);
+  });
+}
+
+function reveal(){
+  var q=QUESTIONS[current], st=qState[current];
+  clearPicTimer();
+  st.revealed=true;
+  if(q.type==="closest"){
+    var best=Infinity, diffs=teams.map(function(t,i){
+      var g=parseFloat(st.guesses[i]);
+      var d=isNaN(g)?Infinity:Math.abs(g-q.answer);
+      if(d<best) best=d;
+      return d;
+    });
+    if(best!==Infinity){
+      diffs.forEach(function(d,i){ if(d===best) setAward(i,true); });
+    }
+  }
+  renderQuestion(false);
+}
+
+/* ================= Timer ================= */
+var timerLeft=30, timerId=null, audioCtx=null;
+function fmtTime(s){ return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2); }
+function resetTimerDisplay(){
+  timerLeft=30;
+  $("timer-display").textContent=fmtTime(timerLeft);
+  $("timer-bar").style.width="100%";
+  $("timer-toggle").textContent="Start timer";
+  $("timer-box").classList.remove("urgent");
+}
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId=null; } }
+function beep(){
+  try{
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended") audioCtx.resume();
+    [0,0.22].forEach(function(off){
+      var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+      o.type="sine"; o.frequency.value=880;
+      g.gain.setValueAtTime(0.0001, audioCtx.currentTime+off);
+      g.gain.exponentialRampToValueAtTime(0.18, audioCtx.currentTime+off+0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime+off+0.2);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(audioCtx.currentTime+off); o.stop(audioCtx.currentTime+off+0.22);
+    });
+  }catch(e){ /* sound is a bonus, never a blocker */ }
+}
+$("timer-toggle").addEventListener("click", function(){
+  if(timerId){ stopTimer(); $("timer-toggle").textContent="Resume"; return; }
+  if(timerLeft<=0) resetTimerDisplay();
+  $("timer-toggle").textContent="Pause";
+  timerId=setInterval(function(){
+    timerLeft--;
+    $("timer-display").textContent=fmtTime(Math.max(0,timerLeft));
+    $("timer-bar").style.width=(Math.max(0,timerLeft)/30*100)+"%";
+    $("timer-box").classList.toggle("urgent", timerLeft<=5);
+    if(timerLeft<=0){ stopTimer(); $("timer-toggle").textContent="Start timer"; beep(); }
+  },1000);
+});
+$("timer-reset").addEventListener("click", function(){ stopTimer(); resetTimerDisplay(); });
+
+/* ================= Flow ================= */
+function show(screen){
+  $("setup-screen").hidden = screen!=="setup";
+  $("game-screen").hidden  = screen!=="game";
+  $("final-screen").hidden = screen!=="final";
+  window.scrollTo({top:0});
+}
+function resetGame(){
+  clearPicTimer();
+  teams.forEach(function(t){ t.score=0; });
+  qState = makeQState();
+  current=0;
+}
+$("start-btn").addEventListener("click", function(){
+  teams.forEach(function(t,i){
+    var v=$("team-name-"+i).value.trim();
+    t.name = v || ("Team "+(i+1));
+  });
+  resetGame();
+  show("game");
+  renderQuestion(true);
+});
+$("main-btn").addEventListener("click", function(){
+  var st=qState[current];
+  if(!st.revealed){ reveal(); return; }
+  settlePicture();
+  if(current===QUESTIONS.length-1){ showFinal(); return; }
+  current++; renderQuestion(true);
+});
+$("skip-btn").addEventListener("click", function(){
+  settlePicture();
+  if(current===QUESTIONS.length-1){ showFinal(); return; }
+  current++; renderQuestion(true);
+});
+$("back-btn").addEventListener("click", function(){
+  if(current>0){ settlePicture(); current--; renderQuestion(true); }
+});
+$("again-btn").addEventListener("click", function(){
+  resetGame(); show("game"); renderQuestion(true);
+});
+$("edit-teams-btn").addEventListener("click", function(){ show("setup"); });
+
+function showFinal(){
+  stopTimer();
+  clearPicTimer();
+  show("final");
+  var order = teams.map(function(t,i){ return {name:t.name, score:t.score, idx:i}; })
+                   .sort(function(a,b){ return b.score-a.score; });
+  var top = order[0].score;
+  var winners = order.filter(function(t){ return t.score===top; });
+  if(winners.length===1){
+    $("final-title").textContent = winners[0].name + " wins!";
+    $("winner-line").textContent = "Champions of the dinner table with " + top + (top===1?" point":" points") + ". The losers do the washing up — house rules.";
+  } else {
+    $("final-title").textContent = "It's a tie!";
+    $("winner-line").textContent = winners.map(function(t){return t.name;}).join(" and ")
+      + " finish level on " + top + (top===1?" point":" points") + ". Settle it with a rematch — or share the washing up.";
+  }
+  /* podium: 2nd, 1st, 3rd left-to-right via order; tied teams share a rank */
+  var heights=["27vh","20vh","15vh"]; /* by rank: 1st tallest, scales to the TV */
+  var html="";
+  order.forEach(function(t,rank){
+    var rankNum = 1 + order.filter(function(o){ return o.score > t.score; }).length;
+    var visualOrder = rank===0?2:(rank===1?1:3);
+    html += '<div class="pod p'+t.idx+'" style="min-height:'+heights[rankNum-1]+'px;order:'+visualOrder+'">'
+      + '<div class="rank">'+["1st","2nd","3rd"][rankNum-1]+'</div>'
+      + '<div class="pname">'+esc(t.name)+'</div>'
+      + '<div class="pscore">'+t.score+'</div></div>';
+  });
+  $("podium").innerHTML=html;
+  confetti();
+}
+
+function confetti(){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var colors=["#e8503a","#0b8580","#f2b705","#7b4fd0","#ff8a76"];
+  for(var i=0;i<90;i++){
+    var p=document.createElement("span");
+    p.className="confetti-piece";
+    p.style.left=(Math.random()*100)+"vw";
+    p.style.background=colors[i%colors.length];
+    p.style.animationDuration=(2.2+Math.random()*2.2)+"s";
+    p.style.animationDelay=(Math.random()*0.7)+"s";
+    p.style.transform="rotate("+(Math.random()*360)+"deg)";
+    document.body.appendChild(p);
+    (function(el){ setTimeout(function(){ el.remove(); }, 5600); })(p);
+  }
+}
+
+/* ================= TV / presentation mode =================
+   AirPlay mirrors the phone's shape, so the fix is landscape: the wide
+   layout switches on automatically whenever the screen is sideways, and
+   TV mode adds a dark stage, fullscreen + landscape lock where the
+   browser allows it, and a wake lock so the screen doesn't dim. */
+var tvMode=false, wakeLock=null;
+function isLandscapeWide(){
+  return window.matchMedia("(orientation: landscape) and (min-width: 600px)").matches;
+}
+function syncTvUI(){
+  document.body.classList.toggle("tv-mode", tvMode);
+  document.body.classList.toggle("present", isLandscapeWide());
+  $("rotate-hint").hidden = !(tvMode && !isLandscapeWide());
+  Array.prototype.forEach.call(document.querySelectorAll(".tv-toggle"), function(btn){
+    btn.setAttribute("aria-pressed", tvMode ? "true" : "false");
+    btn.textContent = tvMode ? btn.getAttribute("data-on") : btn.getAttribute("data-off");
+  });
+}
+function requestWakeLock(){
+  if(!tvMode || !("wakeLock" in navigator)) return;
+  navigator.wakeLock.request("screen").then(function(lock){
+    wakeLock=lock;
+  }).catch(function(){ /* not allowed here; screen timeout still applies */ });
+}
+function setTvMode(on){
+  tvMode=on;
+  syncTvUI();
+  if(on){
+    requestWakeLock();
+    var el=document.documentElement;
+    var fs = el.requestFullscreen ? el.requestFullscreen({navigationUI:"hide"}) : null;
+    var lockLandscape=function(){
+      if(screen.orientation && screen.orientation.lock){
+        var p=screen.orientation.lock("landscape");
+        if(p && p.catch) p.catch(function(){ /* iPhone: host rotates by hand */ });
+      }
+    };
+    if(fs && fs.then) fs.then(lockLandscape).catch(lockLandscape);
+    else lockLandscape();
+  } else {
+    if(wakeLock){ wakeLock.release().catch(function(){}); wakeLock=null; }
+    if(screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+    if(document.fullscreenElement && document.exitFullscreen){
+      document.exitFullscreen().catch(function(){});
+    }
+  }
+}
+Array.prototype.forEach.call(document.querySelectorAll(".tv-toggle"), function(btn){
+  btn.addEventListener("click", function(){ setTvMode(!tvMode); });
+});
+window.addEventListener("resize", syncTvUI);
+window.addEventListener("orientationchange", syncTvUI);
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState==="visible") requestWakeLock();
+});
+syncTvUI();
+
+/* Presentation clicker / keyboard: → reveal & next, ← back, T timer */
+document.addEventListener("keydown", function(e){
+  if(e.metaKey || e.ctrlKey || e.altKey) return;
+  if($("game-screen").hidden) return;
+  var t=e.target;
+  if(t && t.closest && t.closest("input, textarea, select, [contenteditable]")) return;
+  if(e.key==="ArrowRight" || e.key==="PageDown"){ e.preventDefault(); $("main-btn").click(); }
+  else if(e.key==="ArrowLeft" || e.key==="PageUp"){ e.preventDefault(); $("back-btn").click(); }
+  else if(e.key==="t" || e.key==="T"){ $("timer-toggle").click(); }
+});
+
+/* ================= Answer keys ================= */
+function fillAnswerKeys(){
+  var html = QUESTIONS.map(function(q){
+    return "<li>"+esc(q.cat.replace(" · Final",""))+" — <b>"+esc(q.answerText)+"</b></li>";
+  }).join("");
+  $("answer-key-list").innerHTML=html;
+  $("review-list").innerHTML=html;
+}
+fillAnswerKeys();
+</script>
+</body>
+</html>
