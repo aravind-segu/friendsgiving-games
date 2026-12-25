@@ -1,0 +1,155 @@
+@import "@fontsource/bowlby-one";
+@import "@fontsource/fredoka/400.css";
+@import "@fontsource/fredoka/600.css";
+@import "@fontsource/fredoka/700.css";
+@import "@fontsource/noto-color-emoji";
+
+:root {
+  --cran: #8e1b2e;
+  --cran-dark: #5e0f1d;
+  --pumpkin: #e8772e;
+  --gold: #f2b33d;
+  --gold-light: #ffd97a;
+  --cream: #fff4e0;
+  --stage: #2a1810;
+  --stage-2: #3d2216;
+  --team1: #e8772e;
+  --team2: #3fa7a0;
+  --good: #5cbf60;
+  --bad: #e04848;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  /* Everything is sized in rem, so the whole show scales with the screen. 1920px wide => ~17px */
+  font-size: min(0.9vw, 1.6vh);
+}
+
+html, body, #root { margin: 0; height: 100%; }
+
+body {
+  font-family: "Fredoka", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", system-ui, sans-serif;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(242, 179, 61, 0.22), transparent 55%),
+    radial-gradient(ellipse at 50% 120%, rgba(142, 27, 46, 0.55), transparent 60%),
+    repeating-linear-gradient(90deg, var(--stage) 0 6rem, var(--stage-2) 6rem 6.2rem),
+    var(--stage);
+  overflow: hidden;
+  user-select: none;
+}
+
+h1, h2, h3, .display { font-family: "Bowlby One", "Fredoka", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-weight: 400; letter-spacing: 0.02em; margin: 0; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+input {
+  font-family: inherit;
+  font-size: 1.4rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.7rem;
+  border: 0.18rem solid var(--gold);
+  background: rgba(255, 244, 224, 0.95);
+  color: var(--stage);
+  outline: none;
+  width: 100%;
+}
+input:focus { box-shadow: 0 0 0 0.3rem rgba(242, 179, 61, 0.45); }
+
+.app { height: 100%; display: flex; flex-direction: column; }
+.screen { flex: 1; position: relative; padding: 1.6rem 2.4rem; display: flex; flex-direction: column; min-height: 0; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  font-size: 1.4rem;
+  font-weight: 700;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  color: var(--stage);
+  background: linear-gradient(180deg, var(--gold-light), var(--gold));
+  box-shadow: 0 0.35rem 0 #a87516, 0 0.6rem 1.2rem rgba(0, 0, 0, 0.35);
+  transition: transform 0.08s, box-shadow 0.08s, filter 0.15s;
+  white-space: nowrap;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: translateY(0.25rem); box-shadow: 0 0.1rem 0 #a87516; }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btn.big { font-size: 2rem; padding: 1rem 2.4rem; }
+.btn.small { font-size: 1.05rem; padding: 0.45rem 1rem; }
+.btn.cran { background: linear-gradient(180deg, #b82a42, var(--cran)); color: var(--cream); box-shadow: 0 0.35rem 0 var(--cran-dark), 0 0.6rem 1.2rem rgba(0,0,0,.35); }
+.btn.t1 { background: linear-gradient(180deg, #ff9a52, var(--team1)); box-shadow: 0 0.35rem 0 #9c4a12, 0 0.6rem 1.2rem rgba(0,0,0,.35); }
+.btn.t2 { background: linear-gradient(180deg, #62cdc5, var(--team2)); box-shadow: 0 0.35rem 0 #20635e, 0 0.6rem 1.2rem rgba(0,0,0,.35); }
+.btn.ghost { background: rgba(255, 244, 224, 0.12); color: var(--cream); box-shadow: inset 0 0 0 0.14rem rgba(255,244,224,.35); }
+
+.row { display: flex; gap: 1rem; align-items: center; }
+.center { display: flex; align-items: center; justify-content: center; }
+.grow { flex: 1; }
+.muted { opacity: 0.7; }
+
+/* ---------- Marquee title ---------- */
+.marquee {
+  position: relative;
+  padding: 1.2rem 3rem;
+  border-radius: 1.4rem;
+  background: linear-gradient(180deg, var(--cran), var(--cran-dark));
+  box-shadow: 0 0 0 0.5rem var(--gold), 0 1rem 3rem rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+.marquee .bulbs { position: absolute; inset: -0.25rem; pointer-events: none; }
+.marquee h1 {
+  color: var(--gold-light);
+  text-shadow: 0 0.3rem 0 var(--cran-dark), 0 0 1.5rem rgba(255, 217, 122, 0.6);
+}
+.bulb { position: absolute; width: 0.75rem; height: 0.75rem; border-radius: 50%; transform: translate(-50%, -50%); background: #fff6c8; box-shadow: 0 0 0.6rem 0.2rem rgba(255, 230, 140, 0.9); animation: chase 1.2s infinite steps(1); }
+@keyframes chase { 0% { opacity: 1; } 50% { opacity: 0.25; box-shadow: none; } }
+
+/* ---------- Game header ---------- */
+.game-header { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1rem; }
+.game-header h2 { font-size: 2.6rem; color: var(--gold-light); text-shadow: 0 0.2rem 0 var(--cran-dark); }
+.game-header .sub { font-size: 1.3rem; opacity: 0.8; }
+
+/* ---------- Scoreboard bar ---------- */
+.scorebar {
+  display: flex; align-items: stretch; gap: 1rem;
+  padding: 0.6rem 1.2rem;
+  background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.55));
+  border-top: 0.2rem solid var(--gold);
+}
+.scorebar .team { flex: 1; display: flex; align-items: center; gap: 0.8rem; padding: 0.3rem 1rem; border-radius: 1rem; }
+.scorebar .team.t1 { background: linear-gradient(90deg, rgba(232,119,46,.45), transparent); }
+.scorebar .team.t2 { background: linear-gradient(270deg, rgba(63,167,160,.45), transparent); flex-direction: row-reverse; text-align: right; }
+.scorebar .name { font-family: "Bowlby One", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji"; font-size: 1.5rem; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scorebar .pts { font-family: "Bowlby One"; font-size: 2.4rem; min-width: 5rem; text-align: center; color: var(--gold-light); }
+.scorebar .home { align-self: center; }
+
+/* ---------- Cards / panels ---------- */
+.panel {
+  background: linear-gradient(180deg, rgba(255,244,224,.1), rgba(255,244,224,.04));
+  border: 0.15rem solid rgba(242, 179, 61, 0.5);
+  border-radius: 1.4rem;
+  padding: 1.4rem;
+  box-shadow: 0 1rem 2rem rgba(0,0,0,.3);
+}
+
+.wood {
+  background:
+    repeating-linear-gradient(100deg, rgba(0,0,0,.08) 0 0.3rem, transparent 0.3rem 1.4rem),
+    linear-gradient(180deg, #8a5330, #6b3c22);
+  border: 0.35rem solid var(--gold);
+  border-radius: 1.4rem;
+  box-shadow: inset 0 0 2rem rgba(0,0,0,.45), 0 1rem 2.5rem rgba(0,0,0,.45);
+}
+
+.tag { display: inline-block; font-size: 1.1rem; font-weight: 700; padding: 0.25rem 0.9rem; border-radius: 999px; background: rgba(255,244,224,.15); }
+
+.kbd { display: inline-block; font-weight: 700; font-size: 0.9em; padding: 0.05rem 0.5rem; border-radius: 0.4rem; background: rgba(255,244,224,.18); border-bottom: 0.15rem solid rgba(0,0,0,.4); }
+
+.hint { font-size: 1.1rem; opacity: 0.65; }
+
+/* modal */
+.overlay { position: fixed; inset: 0; background: rgba(20, 10, 5, 0.75); display: flex; align-items: center; justify-content: center; z-index: 50; }

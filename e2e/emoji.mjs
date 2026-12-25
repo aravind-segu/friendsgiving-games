@@ -1,0 +1,11 @@
+import { chromium } from "playwright-core";
+const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+const failed = [];
+p.on("requestfailed", (r) => failed.push(r.url()));
+await p.goto("http://localhost:4173/");
+await p.waitForTimeout(5000);
+console.log(await p.evaluate(async () => { await document.fonts.ready; return [...document.fonts].filter(f => f.family.includes("Emoji")).map(f => f.status).reduce((a, s) => (a[s] = (a[s]||0)+1, a), {}); }));
+await p.screenshot({ path: "shots/emoji-check.png", clip: { x: 0, y: 380, width: 1920, height: 320 } });
+console.log("failed:", failed.length, failed.slice(0,3));
+await b.close();
